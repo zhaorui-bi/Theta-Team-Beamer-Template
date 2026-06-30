@@ -1,0 +1,220 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{theta_team_beamer}[2026/06/29 Theta Team Beamer template]
+
+% Core packages
+\RequirePackage{graphicx}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{caption}
+\RequirePackage{booktabs}
+\RequirePackage{tabularx}
+\RequirePackage{ragged2e}
+\RequirePackage{amsmath}
+\RequirePackage{amssymb}
+\RequirePackage{amsthm}
+\RequirePackage{bbm}
+\RequirePackage{natbib}
+\RequirePackage{apalike}
+\RequirePackage{pgfpages}
+\RequirePackage{wasysym}
+\RequirePackage[version=4]{mhchem}
+\RequirePackage{listings}
+
+% Palette sampled from the Theta Team visual identity.
+\definecolor{ThetaCyan}{RGB}{82,202,220}
+\definecolor{ThetaBlue}{RGB}{78,132,216}
+\definecolor{ThetaViolet}{RGB}{105,81,183}
+\definecolor{ThetaDark}{RGB}{34,38,48}
+\definecolor{ThetaGray}{RGB}{94,99,110}
+\definecolor{ThetaLightGray}{RGB}{226,231,238}
+\definecolor{ThetaPaleBlue}{RGB}{244,250,253}
+\colorlet{CASblue}{ThetaBlue}
+
+% Chinese font helper. Call this after loading ctex.
+\newcommand{\ThetaSetupCJKFonts}{%
+  \setCJKmainfont{FandolKai-Regular.otf}%
+  \setCJKsansfont{FandolKai-Regular.otf}%
+  \setCJKmonofont{FandolKai-Regular.otf}%
+}
+
+% Global Beamer theme settings
+\mode<presentation>{%
+  \usefonttheme{professionalfonts}
+  \setbeamersize{text margin left=0.85cm,text margin right=0.85cm}
+  \setbeamertemplate{navigation symbols}{}
+  \setbeamertemplate{frametitle continuation}{}
+  \setbeamertemplate{itemize items}[circle]
+  \setbeamertemplate{itemize subitem}[ball]
+  \setbeamertemplate{itemize subsubitem}[triangle]
+  \setbeamertemplate{enumerate items}[default]
+}
+
+\setbeamercolor{normal text}{fg=ThetaDark,bg=white}
+\setbeamercolor{structure}{fg=ThetaBlue}
+\setbeamercolor{frametitle}{fg=ThetaBlue,bg=white}
+\setbeamercolor{title}{fg=ThetaBlue}
+\setbeamercolor{subtitle}{fg=ThetaGray}
+\setbeamercolor{author}{fg=ThetaDark}
+\setbeamercolor{institute}{fg=ThetaGray}
+\setbeamercolor{date}{fg=ThetaGray}
+\setbeamercolor{item}{fg=ThetaBlue}
+\setbeamercolor{section in toc}{fg=ThetaDark}
+\setbeamercolor{subsection in toc}{fg=ThetaGray}
+\setbeamercolor{block title}{fg=white,bg=ThetaBlue}
+\setbeamercolor{block body}{fg=ThetaDark,bg=ThetaPaleBlue}
+\setbeamercolor{footline}{fg=ThetaGray,bg=white}
+
+\setbeamerfont{title}{series=\bfseries,size=\LARGE}
+\setbeamerfont{subtitle}{size=\large}
+\setbeamerfont{author}{series=\bfseries,size=\normalsize}
+\setbeamerfont{institute}{size=\small}
+\setbeamerfont{date}{size=\small}
+\setbeamerfont{frametitle}{series=\bfseries,size=\Large}
+\setbeamerfont{section title}{series=\bfseries,size=\LARGE}
+\setbeamerfont{footline}{size=\scriptsize}
+
+\captionsetup{font=scriptsize,labelfont=bf}
+
+\lstset{%
+  basicstyle=\ttfamily\scriptsize,
+  keywordstyle=\color{ThetaBlue}\bfseries,
+  commentstyle=\color{ThetaGray},
+  stringstyle=\color{ThetaViolet},
+  numbers=left,
+  numberstyle=\tiny\color{ThetaGray},
+  frame=single,
+  rulecolor=\color{ThetaLightGray},
+  breaklines=true,
+  columns=fullflexible,
+  keepspaces=true,
+  tabsize=2
+}
+
+% Public helper commands
+\newcommand{\ThetaHighlight}[1]{\textcolor{ThetaBlue}{\textbf{#1}}}
+\let\mykwd\ThetaHighlight
+
+\newcommand{\ThetaLogoBar}{%
+  \noindent
+  \makebox[\textwidth][c]{%
+    \includegraphics[height=1.85cm]{logo/monash.png}%
+    \hspace{1.15cm}%
+    \raisebox{-0.10cm}{\includegraphics[height=2.05cm]{logo/theta.png}}%
+  }%
+}
+
+\newcommand{\ThetaTitlePage}{%
+  \begin{frame}[plain,noframenumbering]
+    \vspace*{0.35cm}
+    \ThetaLogoBar
+    \vfill
+    \begin{center}
+      {\usebeamerfont{title}\color{ThetaDark}\inserttitle\par}
+      \vspace{0.35cm}
+      {\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}
+      \vspace{0.85cm}
+      {\usebeamerfont{author}\usebeamercolor[fg]{author}\insertauthor\par}
+      \vspace{0.18cm}
+      {\usebeamerfont{institute}\usebeamercolor[fg]{institute}\insertinstitute\par}
+      \vspace{0.35cm}
+      {\usebeamerfont{date}\usebeamercolor[fg]{date}\insertdate\par}
+    \end{center}
+    \vfill
+  \end{frame}
+}
+
+\newcommand{\presentationtitle}[4]{%
+  \title{#1}%
+  \subtitle{#2}%
+  \author{#3}%
+  \date{#4}%
+  \ThetaTitlePage
+}
+
+\newcommand{\ThetaOutlineFrame}{%
+  \begin{frame}{Outline}
+    \tableofcontents
+  \end{frame}
+}
+
+\newcommand{\ThetaSectionPage}{%
+  \begin{frame}[plain,noframenumbering]
+    \vfill
+    \begin{center}
+      {\usebeamerfont{section title}\usebeamercolor[fg]{title}\insertsection\par}
+      \vspace{0.35cm}
+      {\color{ThetaLightGray}\rule{0.48\paperwidth}{0.5pt}}
+    \end{center}
+    \vfill
+  \end{frame}
+}
+
+\newcommand{\ThetaEnableSectionPages}{%
+  \AtBeginSection[]{\ThetaSectionPage}
+}
+
+\newcommand{\ThetaAcknowledgementsFrame}{%
+  \begin{frame}{Acknowledgements}
+    \vspace{0.25cm}
+    \begin{columns}[T,totalwidth=\textwidth]
+      \begin{column}{0.52\textwidth}
+        {\bfseries Collaborators}\par
+        \vspace{0.08cm}
+        {\color{ThetaLightGray}\rule{0.86\linewidth}{0.35pt}}\par
+        \vspace{0.18cm}
+        Collaborator Name\par
+        Group or Lab Name\par
+        Institution Name
+      \end{column}
+      \begin{column}{0.38\textwidth}
+        {\bfseries Support}\par
+        \vspace{0.08cm}
+        {\color{ThetaLightGray}\rule{0.86\linewidth}{0.35pt}}\par
+        \vspace{0.18cm}
+        Funding Program\par
+        Research Platform\par
+        Technical Support
+      \end{column}
+    \end{columns}
+    \vfill
+    {\small Thank you to everyone who contributed to this work.}
+  \end{frame}
+}
+
+\newcommand{\ThetaThankYouFrame}[1][Acknowledgements]{\ThetaAcknowledgementsFrame}
+
+\makeatletter
+\def\newblock{\beamer@newblock}
+\setlength{\bibhang}{0pt}
+
+\setbeamertemplate{frametitle}{%
+  \vspace*{0.22cm}
+  \insertframetitle\par
+  \vspace*{-0.05cm}
+  {\color{ThetaLightGray}\rule{\textwidth}{0.35pt}}
+}
+
+\setbeamertemplate{footline}{%
+  \leavevmode%
+  \vbox{%
+    \hbox to \paperwidth{%
+      \hspace*{0.035\paperwidth}%
+      \raisebox{-0.50cm}[0pt][0pt]{\includegraphics[width=0.115\paperwidth]{logo/team.png}}%
+      \hspace*{0.045\paperwidth}%
+      \textcolor{ThetaLightGray}{\rule{0.775\paperwidth}{0.35pt}}%
+      \hfill%
+    }%
+    \vskip0.12cm
+    \hbox to \paperwidth{%
+      \hspace*{0.205\paperwidth}%
+      {\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+        \insertshortauthor\hspace{0.2cm}\textit{\insertshorttitle}}%
+      \hfill
+      {\usebeamerfont{footline}\usebeamercolor[fg]{footline}%
+        \insertframenumber{} / \inserttotalframenumber}%
+      \hspace*{0.05\paperwidth}%
+    }%
+    \vskip0.58cm
+  }%
+}
+\makeatother
